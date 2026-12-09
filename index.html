@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소인수분해">
+<title>소인수분해 문제집</title>
+<meta name="claude:search" content="아이패드에서 애플펜슬로 푸는 중학교 1학년 수학 디지털 문제집 페이지. 소수와 합성수, 거듭제곱 문제 51개를 정답 칸에 손글씨로 쓰면 글자로 바뀌고, 동그라미 문제는 터치로 표시한다. 푼 문제를 골라 채점하면 빨간 동그라미와 빗금이 그려지며, 문제마다 풀이 메모 판이 있다. 종이 문제집처럼 노란 소단원 띠와 파란 문제 번호로 꾸며져 있다.">
+<style>
+/* VOICE: 종이 문제집 그대로 — 차분하고 또렷하게
+   IDEA: 실제 중학교 수학 문제집 한 권, 선생님 빨간 펜 채점
+   PICTURE: 흰 종이 페이지, 노란 단원 띠, 파란 문항 번호, 빨간 채점 도장
+   COLOUR and TYPE: 종이 흰색 위 먹색, 파랑 #1f5fae 번호, 노랑 띠, 빨강 #e0302a 채점
+   LAYOUT: 가로 화면은 교재처럼 2단, 세로 화면은 1단 */
+:root{color-scheme:light;--paper:#fff;--ink:#1d1d1f;--blue:#1f5fae;--red:#e0302a;--line:#d9d9d9;--desk:#e9e7e2}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ccc;box-shadow:0 2px 8px #0001;padding:8px max(3vw,12px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar h1{font-size:17px;margin:0 auto 0 0;font-weight:800;color:var(--blue)}
+.bar .pg{font-size:14px;color:#555;white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #bbb;background:#fff;font-size:15px;font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:#fde8e7;border-color:var(--red);color:var(--red)}
+.selbar{display:none}
+body.sel .selbar{display:flex}body.sel .nbar{display:none}
+.selbar,.nbar{gap:8px;flex-wrap:wrap;align-items:center}
+.selbar .cnt{font-weight:700;color:var(--red);font-size:15px}
+</style>
+<div class="bar">
+  <h1>Ⅰ. 수와 연산 · 소인수분해</h1>
+  <div class="nbar" style="display:flex">
+    <span class="pg" id="prog">푼 문제 0 / 51</span>
+    <button class="btn" id="bWrong">틀린 문제만</button>
+    <button class="btn" id="bMore">백업</button>
+    <button class="btn red" id="bGrade">채점하기</button>
+  </div>
+  <div class="selbar">
+    <span class="cnt" id="selCnt">0문제 선택</span>
+    <button class="btn" id="bSelDone">푼 문제 전체</button>
+    <button class="btn" id="bSelNone">모두 해제</button>
+    <button class="btn" id="bSelCancel">취소</button>
+    <button class="btn red" id="bSelGo">채점</button>
+  </div>
+</div>
+
+<style>
+.book{max-width:1180px;margin:0 auto;padding:18px max(2vw,10px) 80px}
+.page{background:var(--paper);border-radius:6px;box-shadow:0 1px 3px #0002,0 8px 24px #0000000d;padding:clamp(18px,3.5vw,40px);margin-bottom:22px;position:relative}
+.pno{text-align:center;color:#999;font-size:13px;margin-top:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px}.cols>.col+.col{border-left:1.5px dashed #c9c9c9;padding-left:34px}}
+.concept{background:#fdf6dc;border:1px solid #f0dc95;border-radius:14px;padding:16px 22px;margin-bottom:22px;font-size:15.5px;line-height:1.75}
+.concept p{margin:2px 0}.ch{font-weight:800;font-size:20px;margin-bottom:4px}.ch b{color:#c8322f;font-size:26px;margin-right:8px}
+.r{color:#c8322f;font-weight:700}.s{color:#555;font-size:14px}
+.sec{display:inline-block;background:linear-gradient(90deg,#f6d27a,#fbeec6);border-radius:99px;padding:6px 26px;font-weight:800;font-size:18px;margin:6px 0 10px;min-width:60%}
+.dir{font-weight:700;font-size:16px;color:#333;margin:8px 0 2px}
+.exam{display:inline-block;background:#fff3a8;border:1px solid #e9cf4a;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700;margin-top:14px}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.25;margin:0 2px}
+.f>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+</style>
+<div id="nojs" style="max-width:1180px;margin:12px auto 0;padding:12px 16px;background:#fff4d6;border:1.5px solid #e9cf4a;border-radius:10px;font-size:15px">지금은 <b>미리보기 화면</b>이라 답 쓰기·동그라미·채점이 동작하지 않습니다. Claude 대화의 문제집 <b>링크</b>를 Safari로 열어 주세요.</div>
+<main class="book" id="book"><section class="page"><div class="concept"><div class="ch"><b>01</b>소수와 합성수</div>
+<p><span class="r">소수</span>: 1보다 큰 자연수 중 약수가 1과 자기 자신 두 개뿐인 수 (예: 2, 3, 5, 7, 11, 13, …)</p>
+<p><span class="r">합성수</span>: 1보다 큰 자연수 중 소수가 아닌 수 — 약수가 3개 이상 (예: 4, 6, 8, 9, 10, 12, …)</p>
+<p class="s">• 짝수인 소수는 2 하나뿐 &nbsp;• 1은 소수도 합성수도 아님</p></div><div class="cols"><div class="col"><div><span class="sec">약수와 배수</span></div><div class="dir">[001~006] 다음을 모두 구하시오.</div><div class="q" id="q1" data-q="1">
+    <div class="qh"><span class="chk" data-pick="1"></span><span class="n" data-pick="1">001</span><span style="flex:1">6의 약수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="1" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="1">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="1">정답 보기</button><button class="sm" data-redo="1">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 1, 2, 3, 6</div></div><div class="q" id="q2" data-q="2">
+    <div class="qh"><span class="chk" data-pick="2"></span><span class="n" data-pick="2">002</span><span style="flex:1">25의 약수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="2" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="2">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="2">정답 보기</button><button class="sm" data-redo="2">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 1, 5, 25</div></div><div class="q" id="q3" data-q="3">
+    <div class="qh"><span class="chk" data-pick="3"></span><span class="n" data-pick="3">003</span><span style="flex:1">30의 약수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="3" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="3">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="3">정답 보기</button><button class="sm" data-redo="3">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 1, 2, 3, 5, 6, 10, 15, 30</div></div><div class="q" id="q4" data-q="4">
+    <div class="qh"><span class="chk" data-pick="4"></span><span class="n" data-pick="4">004</span><span style="flex:1">20보다 작은 4의 배수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="4" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="4">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="4">정답 보기</button><button class="sm" data-redo="4">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 4, 8, 12, 16</div></div><div class="q" id="q5" data-q="5">
+    <div class="qh"><span class="chk" data-pick="5"></span><span class="n" data-pick="5">005</span><span style="flex:1">50 이하의 7의 배수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="5" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="5">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="5">정답 보기</button><button class="sm" data-redo="5">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 7, 14, 21, 28, 35, 42, 49</div></div><div class="q" id="q6" data-q="6">
+    <div class="qh"><span class="chk" data-pick="6"></span><span class="n" data-pick="6">006</span><span style="flex:1">100에 가장 가까운 3의 배수</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="6" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="6">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="6">정답 보기</button><button class="sm" data-redo="6">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 99</div></div></div><div class="col"><div><span class="sec">소수와 합성수</span></div><div class="dir">[007~011] 다음 수의 약수를 모두 구하고, 소수와 합성수 중 알맞은 것에 ○표를 하시오.</div><div class="q" id="q7" data-q="7">
+    <div class="qh"><span class="chk" data-pick="7"></span><span class="n" data-pick="7">007</span><span style="flex:1">10 → 약수를 모두 쓰시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">약수</span><textarea data-id="7" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="7">풀이<br> 메모</button></div>
+    <div class="pc">→ <span class="chs"><span class="c" data-id="7" data-k="p" data-c="소수" data-single="1">소수</span>,<span class="c" data-id="7" data-k="p" data-c="합성수" data-single="1">합성수</span></span></div>
+    <div class="after"><button class="sm" data-show="7">정답 보기</button><button class="sm" data-redo="7">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 약수 1, 2, 5, 10 → 합성수</div></div><div class="q" id="q8" data-q="8">
+    <div class="qh"><span class="chk" data-pick="8"></span><span class="n" data-pick="8">008</span><span style="flex:1">11 → 약수를 모두 쓰시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">약수</span><textarea data-id="8" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="8">풀이<br> 메모</button></div>
+    <div class="pc">→ <span class="chs"><span class="c" data-id="8" data-k="p" data-c="소수" data-single="1">소수</span>,<span class="c" data-id="8" data-k="p" data-c="합성수" data-single="1">합성수</span></span></div>
+    <div class="after"><button class="sm" data-show="8">정답 보기</button><button class="sm" data-redo="8">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 약수 1, 11 → 소수</div></div><div class="q" id="q9" data-q="9">
+    <div class="qh"><span class="chk" data-pick="9"></span><span class="n" data-pick="9">009</span><span style="flex:1">28 → 약수를 모두 쓰시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">약수</span><textarea data-id="9" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="9">풀이<br> 메모</button></div>
+    <div class="pc">→ <span class="chs"><span class="c" data-id="9" data-k="p" data-c="소수" data-single="1">소수</span>,<span class="c" data-id="9" data-k="p" data-c="합성수" data-single="1">합성수</span></span></div>
+    <div class="after"><button class="sm" data-show="9">정답 보기</button><button class="sm" data-redo="9">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 약수 1, 2, 4, 7, 14, 28 → 합성수</div></div><div class="q" id="q10" data-q="10">
+    <div class="qh"><span class="chk" data-pick="10"></span><span class="n" data-pick="10">010</span><span style="flex:1">31 → 약수를 모두 쓰시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">약수</span><textarea data-id="10" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="10">풀이<br> 메모</button></div>
+    <div class="pc">→ <span class="chs"><span class="c" data-id="10" data-k="p" data-c="소수" data-single="1">소수</span>,<span class="c" data-id="10" data-k="p" data-c="합성수" data-single="1">합성수</span></span></div>
+    <div class="after"><button class="sm" data-show="10">정답 보기</button><button class="sm" data-redo="10">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 약수 1, 31 → 소수</div></div><div class="q" id="q11" data-q="11">
+    <div class="qh"><span class="chk" data-pick="11"></span><span class="n" data-pick="11">011</span><span style="flex:1">47 → 약수를 모두 쓰시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">약수</span><textarea data-id="11" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="11">풀이<br> 메모</button></div>
+    <div class="pc">→ <span class="chs"><span class="c" data-id="11" data-k="p" data-c="소수" data-single="1">소수</span>,<span class="c" data-id="11" data-k="p" data-c="합성수" data-single="1">합성수</span></span></div>
+    <div class="after"><button class="sm" data-show="11">정답 보기</button><button class="sm" data-redo="11">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 약수 1, 47 → 소수</div></div></div></div><div class="pno">1 / 4</div></section><section class="page"><div class="cols"><div class="col"><div class="q" id="q12" data-q="12">
+    <div class="qh"><span class="chk" data-pick="12"></span><span class="n" data-pick="12">012</span><span style="flex:1">다음 수 중에서 소수에 모두 ○표를 하시오.</span></div>
+    <div class="cbox"><span class="chs"><span class="c" data-id="12" data-k="c" data-c="1">1</span>,<span class="c" data-id="12" data-k="c" data-c="2">2</span>,<span class="c" data-id="12" data-k="c" data-c="7">7</span>,<span class="c" data-id="12" data-k="c" data-c="17">17</span>,<span class="c" data-id="12" data-k="c" data-c="18">18</span>,<span class="c" data-id="12" data-k="c" data-c="23">23</span>,<span class="c" data-id="12" data-k="c" data-c="29">29</span>,<span class="c" data-id="12" data-k="c" data-c="35">35</span></span></div>
+    <div class="after"><button class="sm" data-show="12">정답 보기</button><button class="sm" data-redo="12">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 2, 7, 17, 23, 29</div></div><div class="q" id="q13" data-q="13">
+    <div class="qh"><span class="chk" data-pick="13"></span><span class="n" data-pick="13">013</span><span style="flex:1">다음 수 중에서 합성수에 모두 ○표를 하시오.</span></div>
+    <div class="cbox"><span class="chs"><span class="c" data-id="13" data-k="c" data-c="1">1</span>,<span class="c" data-id="13" data-k="c" data-c="5">5</span>,<span class="c" data-id="13" data-k="c" data-c="13">13</span>,<span class="c" data-id="13" data-k="c" data-c="21">21</span>,<span class="c" data-id="13" data-k="c" data-c="26">26</span>,<span class="c" data-id="13" data-k="c" data-c="37">37</span>,<span class="c" data-id="13" data-k="c" data-c="41">41</span></span></div>
+    <div class="after"><button class="sm" data-show="13">정답 보기</button><button class="sm" data-redo="13">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 21, 26</div></div><div class="q" id="q14" data-q="14">
+    <div class="qh"><span class="chk" data-pick="14"></span><span class="n" data-pick="14">014</span><span style="flex:1">아래 방법으로 표의 수를 지우고, 1부터 50까지의 자연수 중에서 소수를 모두 구하시오. <span class="hint">(표의 수를 누르면 빗금이 그어집니다)</span></span></div>
+    <div class="method">① 1은 소수가 아니므로 지운다.<br>② 2는 남기고 2의 배수를 모두 지운다.<br>③ 3은 남기고 3의 배수를 모두 지운다.<br>④ 5는 남기고 5의 배수를 모두 지운다. …<br>이렇게 계속 지워 나가면 마지막에 남는 수가 소수이다.</div><table class="sv"><tbody><tr><td data-id="14" data-cell="1">1</td><td data-id="14" data-cell="2">2</td><td data-id="14" data-cell="3">3</td><td data-id="14" data-cell="4">4</td><td data-id="14" data-cell="5">5</td><td data-id="14" data-cell="6">6</td><td data-id="14" data-cell="7">7</td><td data-id="14" data-cell="8">8</td><td data-id="14" data-cell="9">9</td><td data-id="14" data-cell="10">10</td></tr><tr><td data-id="14" data-cell="11">11</td><td data-id="14" data-cell="12">12</td><td data-id="14" data-cell="13">13</td><td data-id="14" data-cell="14">14</td><td data-id="14" data-cell="15">15</td><td data-id="14" data-cell="16">16</td><td data-id="14" data-cell="17">17</td><td data-id="14" data-cell="18">18</td><td data-id="14" data-cell="19">19</td><td data-id="14" data-cell="20">20</td></tr><tr><td data-id="14" data-cell="21">21</td><td data-id="14" data-cell="22">22</td><td data-id="14" data-cell="23">23</td><td data-id="14" data-cell="24">24</td><td data-id="14" data-cell="25">25</td><td data-id="14" data-cell="26">26</td><td data-id="14" data-cell="27">27</td><td data-id="14" data-cell="28">28</td><td data-id="14" data-cell="29">29</td><td data-id="14" data-cell="30">30</td></tr><tr><td data-id="14" data-cell="31">31</td><td data-id="14" data-cell="32">32</td><td data-id="14" data-cell="33">33</td><td data-id="14" data-cell="34">34</td><td data-id="14" data-cell="35">35</td><td data-id="14" data-cell="36">36</td><td data-id="14" data-cell="37">37</td><td data-id="14" data-cell="38">38</td><td data-id="14" data-cell="39">39</td><td data-id="14" data-cell="40">40</td></tr><tr><td data-id="14" data-cell="41">41</td><td data-id="14" data-cell="42">42</td><td data-id="14" data-cell="43">43</td><td data-id="14" data-cell="44">44</td><td data-id="14" data-cell="45">45</td><td data-id="14" data-cell="46">46</td><td data-id="14" data-cell="47">47</td><td data-id="14" data-cell="48">48</td><td data-id="14" data-cell="49">49</td><td data-id="14" data-cell="50">50</td></tr></tbody></table>
+    <div class="arow"><div class="abox"><span class="lb">소수</span><textarea data-id="14" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="14">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="14">정답 보기</button><button class="sm" data-redo="14">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</div></div></div><div class="col"><div><span class="sec">소수와 합성수의 이해</span></div><div class="dir">[015~022] 설명이 옳으면 ○, 옳지 않으면 ×를 고르시오. (괄호를 누를 때마다 ○ → × → 빈칸)</div><div class="q" id="q15" data-q="15">
+    <div class="qh"><span class="chk" data-pick="15"></span><span class="n" data-pick="15">015</span><span style="flex:1">1은 소수이다.<button class="ox" data-ox="15">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="15">정답 보기</button><button class="sm" data-redo="15">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: × — 1은 소수가 아니다</div></div><div class="q" id="q16" data-q="16">
+    <div class="qh"><span class="chk" data-pick="16"></span><span class="n" data-pick="16">016</span><span style="flex:1">소수의 약수는 항상 2개이다.<button class="ox" data-ox="16">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="16">정답 보기</button><button class="sm" data-redo="16">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: ○</div></div><div class="q" id="q17" data-q="17">
+    <div class="qh"><span class="chk" data-pick="17"></span><span class="n" data-pick="17">017</span><span style="flex:1">가장 작은 합성수는 2이다.<button class="ox" data-ox="17">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="17">정답 보기</button><button class="sm" data-redo="17">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: × — 가장 작은 합성수는 4</div></div><div class="q" id="q18" data-q="18">
+    <div class="qh"><span class="chk" data-pick="18"></span><span class="n" data-pick="18">018</span><span style="flex:1">소수는 모두 홀수이다.<button class="ox" data-ox="18">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="18">정답 보기</button><button class="sm" data-redo="18">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: × — 2는 짝수인 소수</div></div><div class="q" id="q19" data-q="19">
+    <div class="qh"><span class="chk" data-pick="19"></span><span class="n" data-pick="19">019</span><span style="flex:1">소수가 아닌 자연수는 모두 합성수이다.<button class="ox" data-ox="19">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="19">정답 보기</button><button class="sm" data-redo="19">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: × — 1은 소수도 합성수도 아니다</div></div><div class="q" id="q20" data-q="20">
+    <div class="qh"><span class="chk" data-pick="20"></span><span class="n" data-pick="20">020</span><span style="flex:1">짝수 중에서 소수는 2뿐이다.<button class="ox" data-ox="20">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="20">정답 보기</button><button class="sm" data-redo="20">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: ○</div></div><div class="q" id="q21" data-q="21">
+    <div class="qh"><span class="chk" data-pick="21"></span><span class="n" data-pick="21">021</span><span style="flex:1">약수가 4개인 수는 합성수이다.<button class="ox" data-ox="21">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="21">정답 보기</button><button class="sm" data-redo="21">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: ○</div></div><div class="q" id="q22" data-q="22">
+    <div class="qh"><span class="chk" data-pick="22"></span><span class="n" data-pick="22">022</span><span style="flex:1">4의 배수는 모두 합성수이다.<button class="ox" data-ox="22">(<i></i>)</button></span></div>
+    
+    <div class="after"><button class="sm" data-show="22">정답 보기</button><button class="sm" data-redo="22">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: ○</div></div></div></div><div class="pno">2 / 4</div></section><section class="page"><div class="concept"><div class="ch"><b>02</b>거듭제곱</div>
+<p><span class="r">거듭제곱</span>: 같은 수나 문자를 여러 번 곱한 것을 간단히 나타낸 것 (예: 2×2×2 = 2<sup>3</sup>)</p>
+<p><span class="r">밑</span>: 여러 번 곱하는 수나 문자 &nbsp; <span class="r">지수</span>: 밑을 곱한 횟수</p>
+<p class="s">• 2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup> … 은 2의 제곱, 2의 세제곱, 2의 네제곱 …으로 읽는다 &nbsp;• 2<sup>1</sup>은 2로 생각한다</p></div><div class="cols"><div class="col"><div><span class="sec">거듭제곱</span></div><div class="dir">[023~025] 다음 수의 밑과 지수를 각각 구하시오.</div><div class="q" id="q23" data-q="23">
+    <div class="qh"><span class="chk" data-pick="23"></span><span class="n" data-pick="23">023</span><span style="flex:1">2<sup>4</sup></span></div>
+    <div class="arow"><div class="mini"><div class="abox"><span class="lb">밑</span><textarea data-id="23" data-k="0" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><div class="abox"><span class="lb">지수</span><textarea data-id="23" data-k="1" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div></div><button class="memo" data-memo="23">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="23">정답 보기</button><button class="sm" data-redo="23">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 밑 2, 지수 4</div></div><div class="q" id="q24" data-q="24">
+    <div class="qh"><span class="chk" data-pick="24"></span><span class="n" data-pick="24">024</span><span style="flex:1">7<sup>6</sup></span></div>
+    <div class="arow"><div class="mini"><div class="abox"><span class="lb">밑</span><textarea data-id="24" data-k="0" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><div class="abox"><span class="lb">지수</span><textarea data-id="24" data-k="1" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div></div><button class="memo" data-memo="24">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="24">정답 보기</button><button class="sm" data-redo="24">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 밑 7, 지수 6</div></div><div class="q" id="q25" data-q="25">
+    <div class="qh"><span class="chk" data-pick="25"></span><span class="n" data-pick="25">025</span><span style="flex:1">(<span class="f"><span>1</span><span>13</span></span>)<sup>10</sup></span></div>
+    <div class="arow"><div class="mini"><div class="abox"><span class="lb">밑</span><textarea data-id="25" data-k="0" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><div class="abox"><span class="lb">지수</span><textarea data-id="25" data-k="1" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div></div><button class="memo" data-memo="25">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="25">정답 보기</button><button class="sm" data-redo="25">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 밑 <span class="f"><span>1</span><span>13</span></span>, 지수 10</div></div><div class="dir">[026~028] 다음 □ 안에 알맞은 수를 쓰시오.</div><div class="q" id="q26" data-q="26">
+    <div class="qh"><span class="chk" data-pick="26"></span><span class="n" data-pick="26">026</span><span style="flex:1">3 × 3 × 3 × 3 = 3<sup><input class="ib" data-id="26" data-k="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></sup></span></div>
+    <div class="arow" style="justify-content:flex-end"><button class="memo" data-memo="26">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="26">정답 보기</button><button class="sm" data-redo="26">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 4</div></div><div class="q" id="q27" data-q="27">
+    <div class="qh"><span class="chk" data-pick="27"></span><span class="n" data-pick="27">027</span><span style="flex:1">6 × 6 × 6 × 6 × 6 × 6 = <input class="ib" data-id="27" data-k="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><sup>6</sup></span></div>
+    <div class="arow" style="justify-content:flex-end"><button class="memo" data-memo="27">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="27">정답 보기</button><button class="sm" data-redo="27">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 6</div></div><div class="q" id="q28" data-q="28">
+    <div class="qh"><span class="chk" data-pick="28"></span><span class="n" data-pick="28">028</span><span style="flex:1"><span class="f"><span>1</span><span>5</span></span> × <span class="f"><span>1</span><span>5</span></span> × <span class="f"><span>1</span><span>5</span></span> × <span class="f"><span>1</span><span>5</span></span> × <span class="f"><span>1</span><span>5</span></span> = ( <input class="ib" data-id="28" data-k="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"> )<sup>5</sup></span></div>
+    <div class="arow" style="justify-content:flex-end"><button class="memo" data-memo="28">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="28">정답 보기</button><button class="sm" data-redo="28">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: <span class="f"><span>1</span><span>5</span></span></div></div></div><div class="col"><div class="dir">[029~035] 다음 수를 거듭제곱을 사용하여 나타내시오. <span class="hint">(아래 큰 칸에 밑, 위 작은 칸에 지수)</span></div><div class="q" id="q29" data-q="29">
+    <div class="qh"><span class="chk" data-pick="29"></span><span class="n" data-pick="29">029</span><span style="flex:1">5 × 5 × 5 × 5</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="29" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="29" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="29">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="29">정답 보기</button><button class="sm" data-redo="29">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 5<sup>4</sup></div></div><div class="q" id="q30" data-q="30">
+    <div class="qh"><span class="chk" data-pick="30"></span><span class="n" data-pick="30">030</span><span style="flex:1">7 × 7 × 7 × 7 × 7 × 7 × 7</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="30" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="30" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="30">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="30">정답 보기</button><button class="sm" data-redo="30">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 7<sup>7</sup></div></div><div class="q" id="q31" data-q="31">
+    <div class="qh"><span class="chk" data-pick="31"></span><span class="n" data-pick="31">031</span><span style="flex:1">10 × 10 × 10 × 10 × 10</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="31" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="31" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="31">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="31">정답 보기</button><button class="sm" data-redo="31">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 10<sup>5</sup></div></div><div class="q" id="q32" data-q="32">
+    <div class="qh"><span class="chk" data-pick="32"></span><span class="n" data-pick="32">032</span><span style="flex:1">11 × 11 × 11 × 11 × 11 × 11</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="32" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="32" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="32">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="32">정답 보기</button><button class="sm" data-redo="32">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 11<sup>6</sup></div></div><div class="q" id="q33" data-q="33">
+    <div class="qh"><span class="chk" data-pick="33"></span><span class="n" data-pick="33">033</span><span style="flex:1"><span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>2</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="33" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="33" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="33">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="33">정답 보기</button><button class="sm" data-redo="33">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>2</span></span>)<sup>3</sup></div></div><div class="q" id="q34" data-q="34">
+    <div class="qh"><span class="chk" data-pick="34"></span><span class="n" data-pick="34">034</span><span style="flex:1"><span class="f"><span>1</span><span>3 × 3 × 3 × 3</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="rc"><span class="one">1</span><div class="slots"><span class="sl"><input class="pb" data-id="34" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="34" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div></div><button class="memo" data-memo="34">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="34">정답 보기</button><button class="sm" data-redo="34">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: <span class="f"><span>1</span><span>3<sup>4</sup></span></span></div></div><div class="q" id="q35" data-q="35">
+    <div class="qh"><span class="chk" data-pick="35"></span><span class="n" data-pick="35">035</span><span style="flex:1"><span class="f"><span>1</span><span>17 × 17 × 17 × 17 × 17</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="rc"><span class="one">1</span><div class="slots"><span class="sl"><input class="pb" data-id="35" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="35" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div></div><button class="memo" data-memo="35">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="35">정답 보기</button><button class="sm" data-redo="35">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: <span class="f"><span>1</span><span>17<sup>5</sup></span></span></div></div></div></div><div class="pno">3 / 4</div></section><section class="page"><div class="cols"><div class="col"><div class="dir">[036~043] 다음 수를 거듭제곱을 사용하여 나타내시오. <span class="hint">(필요한 칸만 채우고, 지수가 1이면 비워 두세요)</span></div><div class="q" id="q36" data-q="36">
+    <div class="qh"><span class="chk" data-pick="36"></span><span class="n" data-pick="36">036</span><span style="flex:1">3 × 3 × 5 × 5 × 5 × 5 × 5</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="36" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="36" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="36" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="36" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="36" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="36" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="36">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="36">정답 보기</button><button class="sm" data-redo="36">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 3<sup>2</sup> × 5<sup>5</sup></div></div><div class="q" id="q37" data-q="37">
+    <div class="qh"><span class="chk" data-pick="37"></span><span class="n" data-pick="37">037</span><span style="flex:1">7 × 7 × 7 × 11 × 11 × 13 × 13 × 13</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="37" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="37" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="37" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="37" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="37" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="37" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="37">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="37">정답 보기</button><button class="sm" data-redo="37">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 7<sup>3</sup> × 11<sup>2</sup> × 13<sup>3</sup></div></div><div class="q" id="q38" data-q="38">
+    <div class="qh"><span class="chk" data-pick="38"></span><span class="n" data-pick="38">038</span><span style="flex:1">5 × 13 × 13 × 5 × 13</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="38" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="38" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="38" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="38" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="38" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="38" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="38">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="38">정답 보기</button><button class="sm" data-redo="38">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 5<sup>2</sup> × 13<sup>3</sup></div></div><div class="q" id="q39" data-q="39">
+    <div class="qh"><span class="chk" data-pick="39"></span><span class="n" data-pick="39">039</span><span style="flex:1">7 × 2 × 3 × 3 × 2 × 7 × 2</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="39" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="39" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="39" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="39" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="39" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="39" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="39">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="39">정답 보기</button><button class="sm" data-redo="39">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 2<sup>3</sup> × 3<sup>2</sup> × 7<sup>2</sup></div></div><div class="q" id="q40" data-q="40">
+    <div class="qh"><span class="chk" data-pick="40"></span><span class="n" data-pick="40">040</span><span style="flex:1"><span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>3</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="40" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="40" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="40" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="40" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="40" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="40" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="40">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="40">정답 보기</button><button class="sm" data-redo="40">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>2</span></span>)<sup>4</sup> × <span class="f"><span>1</span><span>3</span></span></div></div><div class="q" id="q41" data-q="41">
+    <div class="qh"><span class="chk" data-pick="41"></span><span class="n" data-pick="41">041</span><span style="flex:1"><span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>3</span></span> × <span class="f"><span>1</span><span>11</span></span> × <span class="f"><span>1</span><span>2</span></span> × <span class="f"><span>1</span><span>3</span></span> × <span class="f"><span>1</span><span>3</span></span> × <span class="f"><span>1</span><span>11</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="41" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="41" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="41" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="41" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="41" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="41" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="41">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="41">정답 보기</button><button class="sm" data-redo="41">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>2</span></span>)<sup>2</sup> × (<span class="f"><span>1</span><span>3</span></span>)<sup>3</sup> × (<span class="f"><span>1</span><span>11</span></span>)<sup>2</sup></div></div><div class="q" id="q42" data-q="42">
+    <div class="qh"><span class="chk" data-pick="42"></span><span class="n" data-pick="42">042</span><span style="flex:1"><span class="f"><span>1</span><span>2 × 2 × 3 × 3 × 7 × 7 × 7</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="rc"><span class="one">1</span><div class="slots"><span class="sl"><input class="pb" data-id="42" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="42" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="42" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="42" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="42" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="42" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div></div><button class="memo" data-memo="42">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="42">정답 보기</button><button class="sm" data-redo="42">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: <span class="f"><span>1</span><span>2<sup>2</sup> × 3<sup>2</sup> × 7<sup>3</sup></span></span></div></div><div class="q" id="q43" data-q="43">
+    <div class="qh"><span class="chk" data-pick="43"></span><span class="n" data-pick="43">043</span><span style="flex:1"><span class="f"><span>1</span><span>5 × 5 × 7 × 5 × 2 × 7 × 2</span></span></span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="rc"><span class="one">1</span><div class="slots"><span class="sl"><input class="pb" data-id="43" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="43" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="43" data-k="b1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="43" data-k="e1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span><span class="tm">×</span><span class="sl"><input class="pb" data-id="43" data-k="b2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="43" data-k="e2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div></div><button class="memo" data-memo="43">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="43">정답 보기</button><button class="sm" data-redo="43">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: <span class="f"><span>1</span><span>2<sup>2</sup> × 5<sup>3</sup> × 7<sup>2</sup></span></span></div></div></div><div class="col"><div class="dir">[044~050] 다음 수를 [ &nbsp;] 안의 수의 거듭제곱으로 나타내시오.</div><div class="q" id="q44" data-q="44">
+    <div class="qh"><span class="chk" data-pick="44"></span><span class="n" data-pick="44">044</span><span style="flex:1">16 &nbsp;[2]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="44" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="44" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="44">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="44">정답 보기</button><button class="sm" data-redo="44">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 2<sup>4</sup></div></div><div class="q" id="q45" data-q="45">
+    <div class="qh"><span class="chk" data-pick="45"></span><span class="n" data-pick="45">045</span><span style="flex:1">27 &nbsp;[3]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="45" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="45" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="45">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="45">정답 보기</button><button class="sm" data-redo="45">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 3<sup>3</sup></div></div><div class="q" id="q46" data-q="46">
+    <div class="qh"><span class="chk" data-pick="46"></span><span class="n" data-pick="46">046</span><span style="flex:1">125 &nbsp;[5]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="46" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="46" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="46">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="46">정답 보기</button><button class="sm" data-redo="46">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 5<sup>3</sup></div></div><div class="q" id="q47" data-q="47">
+    <div class="qh"><span class="chk" data-pick="47"></span><span class="n" data-pick="47">047</span><span style="flex:1">100000 &nbsp;[10]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="47" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="47" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="47">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="47">정답 보기</button><button class="sm" data-redo="47">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 10<sup>5</sup></div></div><div class="q" id="q48" data-q="48">
+    <div class="qh"><span class="chk" data-pick="48"></span><span class="n" data-pick="48">048</span><span style="flex:1"><span class="f"><span>1</span><span>121</span></span> &nbsp;[<span class="f"><span>1</span><span>11</span></span>]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="48" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="48" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="48">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="48">정답 보기</button><button class="sm" data-redo="48">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>11</span></span>)<sup>2</sup></div></div><div class="q" id="q49" data-q="49">
+    <div class="qh"><span class="chk" data-pick="49"></span><span class="n" data-pick="49">049</span><span style="flex:1"><span class="f"><span>1</span><span>64</span></span> &nbsp;[<span class="f"><span>1</span><span>2</span></span>]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="49" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="49" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="49">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="49">정답 보기</button><button class="sm" data-redo="49">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>2</span></span>)<sup>6</sup></div></div><div class="q" id="q50" data-q="50">
+    <div class="qh"><span class="chk" data-pick="50"></span><span class="n" data-pick="50">050</span><span style="flex:1"><span class="f"><span>1</span><span>243</span></span> &nbsp;[<span class="f"><span>1</span><span>3</span></span>]</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><div class="slots"><span class="sl"><input class="pb" data-id="50" data-k="b0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><input class="pe" data-id="50" data-k="e0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span></div></div><button class="memo" data-memo="50">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="50">정답 보기</button><button class="sm" data-redo="50">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: (<span class="f"><span>1</span><span>3</span></span>)<sup>5</sup></div></div><span class="exam">학교 시험 문제는 이렇게</span><div class="q" id="q51" data-q="51">
+    <div class="qh"><span class="chk" data-pick="51"></span><span class="n" data-pick="51">051</span><span style="flex:1">2 × 5 × 5 × 2 × 3 × 5 × 3을 거듭제곱을 사용하여 나타내면 2<sup><i>a</i></sup> × 3<sup><i>b</i></sup> × 5<sup><i>c</i></sup>일 때, 자연수 <i>a</i>, <i>b</i>, <i>c</i>에 대하여 <i>a</i>+<i>b</i>+<i>c</i>의 값을 구하시오.</span></div>
+    <div class="arow"><div class="abox"><span class="lb">정답</span><textarea data-id="51" data-k="t" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div><button class="memo" data-memo="51">풀이<br> 메모</button></div>
+    <div class="after"><button class="sm" data-show="51">정답 보기</button><button class="sm" data-redo="51">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: 7 (2<sup>2</sup> × 3<sup>2</sup> × 5<sup>3</sup> → 2+2+3)</div></div></div></div><div class="pno">4 / 4</div></section></main>
+
+<style>
+.q{position:relative;padding:16px 0 20px;border-bottom:1.5px dashed #e3e3e3}
+.q:last-child{border-bottom:0}
+.qh{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.n{position:relative;font-weight:800;color:var(--blue);font-size:21px;flex:none;user-select:none}
+.chk{display:none;width:28px;height:28px;border-radius:50%;border:2px solid #aaa;flex:none;align-self:center;background:#fff}
+body.sel .chk{display:inline-block}
+body.sel .q .n,body.sel .q .chk{cursor:pointer}
+.q.picked .chk{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 4px #fff}
+body.sel .q.picked{background:#fff6f5}
+.q.ok .n::after{content:"";position:absolute;left:-12px;top:-14px;width:64px;height:58px;border:4px solid var(--red);border-radius:50% 46% 52% 48%;transform:rotate(-8deg);pointer-events:none}
+.q.ng .n::after{content:"";position:absolute;left:18px;top:-18px;width:5px;height:66px;background:var(--red);border-radius:3px;transform:rotate(38deg);pointer-events:none}
+body.wrong .q:not(.ng){display:none}
+.arow{display:flex;gap:12px;margin-top:10px;align-items:stretch}
+.abox{flex:1;position:relative;border:1.5px solid #333;border-radius:10px;background:#fff;min-height:92px}
+.lb{position:absolute;left:0;top:0;background:#c4c4c4;padding:1px 12px;border-radius:9px 0 8px 0;font-size:14px;font-weight:600;pointer-events:none}
+.abox textarea{display:block;width:100%;min-height:92px;height:100%;border:0;background:transparent;font:500 24px/1.4 -apple-system,sans-serif;padding:30px 14px 10px;resize:none;outline:none;color:#14306b}
+.abox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #1f5fae33}
+.memo{flex:none;width:92px;border:1.5px solid #333;border-radius:10px;background:#fff;font-size:15px;line-height:1.35;position:relative}
+.memo.has::after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.mini{display:flex;gap:10px;flex:1;flex-wrap:wrap}
+.mini .abox{min-height:72px;flex:1 1 140px}
+.mini textarea{min-height:72px;padding-top:26px}
+.ib{display:inline-block;width:64px;height:50px;border:1.8px solid #222;border-radius:6px;font:500 24px -apple-system,sans-serif;text-align:center;vertical-align:middle;color:#14306b;background:#fff;padding:0}
+sup .ib{width:52px;height:42px;font-size:20px;vertical-align:baseline}
+.ib:focus{outline:3px solid #1f5fae55}
+.chs{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.cbox{border:1.5px solid #888;border-radius:12px;padding:10px 14px;margin-top:10px;justify-content:center;display:flex}
+.c{position:relative;display:inline-block;padding:6px 12px;min-height:44px;line-height:32px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:19px}
+.c.on::after{content:"";position:absolute;inset:0 -2px;border:2.6px solid #1b1b1b;border-radius:50% 46% 52% 48%/56% 50% 47% 52%;transform:rotate(-7deg);pointer-events:none}
+.pc{margin:12px 0 0 6px;font-size:18px}
+.ox{float:right;display:inline-flex;align-items:center;justify-content:space-between;width:96px;height:52px;border:0;background:none;font-size:26px;padding:0 6px;color:#333}
+.ox i{font-style:normal;font-size:34px;color:#14306b;font-weight:300}
+.method{border:1.5px solid #888;border-radius:12px;padding:8px 16px;margin:10px 0;font-size:15px;line-height:1.65}
+.sv{border-collapse:collapse;width:100%;max-width:520px;margin:6px 0 4px;table-layout:fixed}
+.sv td{border:1.5px solid #444;text-align:center;height:46px;font-size:17px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sv td.x::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:2.4px;background:#1b1b1b;transform:rotate(-40deg)}
+.slots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:30px 12px 12px}
+.sl{display:inline-flex;align-items:flex-start}
+.pb{width:96px;height:62px;border:0;border-bottom:2px dashed #888;background:#fafafa;border-radius:6px 6px 0 0;font:500 26px -apple-system,sans-serif;text-align:center;color:#14306b;padding:0}
+.pe{width:54px;height:42px;margin:-10px 0 0 3px;border:0;border-bottom:2px dashed #888;background:#fafafa;border-radius:6px 6px 0 0;font:500 20px -apple-system,sans-serif;text-align:center;color:#14306b;padding:0}
+.pb:focus,.pe:focus{outline:3px solid #1f5fae55}
+.tm{font-size:24px;color:#666;margin:0 2px}
+.rc{display:flex;flex-direction:column;align-items:center;padding-top:26px}
+.rc .one{font-size:24px;font-weight:600}.rc .slots{border-top:2px solid #222;padding-top:10px}
+.after{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+.q.ok .after,.q.ng .after{display:flex}
+.sm{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #ccc;background:#fff;font-size:14px;font-weight:600}
+.ansv{display:none;margin-top:8px;background:#fff4f3;border-left:4px solid var(--red);padding:8px 14px;border-radius:0 8px 8px 0;font-size:18px;color:#a01d18}
+.q.show .ansv{display:block}
+@media (max-width:600px){.arow{flex-direction:column;gap:8px}.memo{width:100%;min-height:44px;font-size:14px}.memo br{display:none}.abox textarea{font-size:21px}
+.pb{width:50px;height:52px;font-size:22px}.pe{width:34px;height:36px;font-size:17px;margin-left:2px}.tm{font-size:19px;margin:0}.slots{gap:2px;padding-left:4px;padding-right:4px}}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.dlg{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px 24px;max-height:86vh;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:22px}
+.big{font-size:44px;font-weight:800;color:var(--red);margin:4px 0}
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wl button{min-height:44px;min-width:60px;border-radius:10px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-weight:700}
+.dlg textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,monospace;border:1.5px solid #ccc;border-radius:8px;padding:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.hint{font-size:14px;color:#666}
+#memoOv{padding:0;background:#fff;flex-direction:column;align-items:stretch}
+.mb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #ddd}
+.mb b{font-size:18px;color:var(--blue);margin-right:auto}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #bbb}
+.dot.on{box-shadow:0 0 0 3px var(--blue)}
+.mq{padding:8px 16px;font-size:16px;color:#444;border-bottom:1px solid #eee;max-height:28vh;overflow:auto}
+.cw{flex:1;position:relative;background:#fff linear-gradient(#eef1f6 1px,transparent 1px) 0 0/100% 40px;touch-action:none}
+.cw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+</style>
+<div class="ov" id="resOv"><div class="dlg">
+  <h2>채점 결과</h2><div class="big" id="resBig"></div><div id="resTxt"></div>
+  <div class="wl" id="resWl"></div>
+  <div class="row"><button class="btn pri" data-close>확인</button></div>
+</div></div>
+<div class="ov" id="bakOv"><div class="dlg">
+  <h2>백업 / 불러오기</h2>
+  <p class="hint">풀이 기록은 이 아이패드의 브라우저에만 저장됩니다. 아래 내용을 복사해 메모 앱 등에 보관해 두면, 나중에 붙여넣어 되살릴 수 있습니다.</p>
+  <textarea id="bakTa" spellcheck="false"></textarea>
+  <p class="hint" id="bakMsg"></p>
+  <div class="row">
+    <button class="btn" id="bReset">전체 초기화</button>
+    <button class="btn" id="bImport">붙여넣은 내용 불러오기</button>
+    <button class="btn" id="bCopy">복사</button>
+    <button class="btn pri" data-close>닫기</button>
+  </div>
+</div></div>
+<div class="ov" id="memoOv">
+  <div class="mb">
+    <b id="memoT">풀이 메모</b>
+    <button class="dot on" data-pen="#1b1b1b" style="background:#1b1b1b" aria-label="검정 펜"></button>
+    <button class="dot" data-pen="#1f5fae" style="background:#1f5fae" aria-label="파랑 펜"></button>
+    <button class="dot" data-pen="#e0302a" style="background:#e0302a" aria-label="빨강 펜"></button>
+    <button class="btn" id="mEr">지우개</button>
+    <button class="btn" id="mUndo">되돌리기</button>
+    <button class="btn" id="mClr">모두 지우기</button>
+    <button class="btn" id="mFin">손가락 쓰기 끔</button>
+    <button class="btn pri" id="mClose">닫기</button>
+  </div>
+  <div class="mq" id="memoQ"></div>
+  <div class="cw" id="cw"><canvas id="cv"></canvas></div>
+</div>
+
+<script>
+{
+document.getElementById('nojs').remove();
+const F=(a,b)=>`<span class="f"><span>${a}</span><span>${b}</span></span>`;
+const X=' × ';
+const rep=(s,k)=>Array(k).fill(s).join(X);
+const S=s=>s.replace(/×/g,X);
+const P=(n,t,p,a,show,o={})=>({n,t,p,a,show,...o});
+
+const C1=`<div class="concept"><div class="ch"><b>01</b>소수와 합성수</div>
+<p><span class="r">소수</span>: 1보다 큰 자연수 중 약수가 1과 자기 자신 두 개뿐인 수 (예: 2, 3, 5, 7, 11, 13, …)</p>
+<p><span class="r">합성수</span>: 1보다 큰 자연수 중 소수가 아닌 수 — 약수가 3개 이상 (예: 4, 6, 8, 9, 10, 12, …)</p>
+<p class="s">• 짝수인 소수는 2 하나뿐 &nbsp;• 1은 소수도 합성수도 아님</p></div>`;
+const C2=`<div class="concept"><div class="ch"><b>02</b>거듭제곱</div>
+<p><span class="r">거듭제곱</span>: 같은 수나 문자를 여러 번 곱한 것을 간단히 나타낸 것 (예: 2×2×2 = 2<sup>3</sup>)</p>
+<p><span class="r">밑</span>: 여러 번 곱하는 수나 문자 &nbsp; <span class="r">지수</span>: 밑을 곱한 횟수</p>
+<p class="s">• 2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup> … 은 2의 제곱, 2의 세제곱, 2의 네제곱 …으로 읽는다 &nbsp;• 2<sup>1</sup>은 2로 생각한다</p></div>`;
+const METHOD=`<div class="method">① 1은 소수가 아니므로 지운다.<br>② 2는 남기고 2의 배수를 모두 지운다.<br>③ 3은 남기고 3의 배수를 모두 지운다.<br>④ 5는 남기고 5의 배수를 모두 지운다. …<br>이렇게 계속 지워 나가면 마지막에 남는 수가 소수이다.</div>`;
+const P50=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const pw=(n,p,a,show,o={})=>P(n,'power',p,a,show,{slots:1,...o});
+
+const PAGES=[
+ {c:C1,L:[{sec:'약수와 배수'},{dir:'[001~006] 다음을 모두 구하시오.'},
+  P(1,'text','6의 약수',{set:[1,2,3,6]},'1, 2, 3, 6'),
+  P(2,'text','25의 약수',{set:[1,5,25]},'1, 5, 25'),
+  P(3,'text','30의 약수',{set:[1,2,3,5,6,10,15,30]},'1, 2, 3, 5, 6, 10, 15, 30'),
+  P(4,'text','20보다 작은 4의 배수',{set:[4,8,12,16]},'4, 8, 12, 16'),
+  P(5,'text','50 이하의 7의 배수',{set:[7,14,21,28,35,42,49]},'7, 14, 21, 28, 35, 42, 49'),
+  P(6,'text','100에 가장 가까운 3의 배수',{num:'99'},'99')],
+ R:[{sec:'소수와 합성수'},{dir:'[007~011] 다음 수의 약수를 모두 구하고, 소수와 합성수 중 알맞은 것에 ○표를 하시오.'},
+  P(7,'divpc','10',{set:[1,2,5,10],pick:'합성수'},'약수 1, 2, 5, 10 → 합성수'),
+  P(8,'divpc','11',{set:[1,11],pick:'소수'},'약수 1, 11 → 소수'),
+  P(9,'divpc','28',{set:[1,2,4,7,14,28],pick:'합성수'},'약수 1, 2, 4, 7, 14, 28 → 합성수'),
+  P(10,'divpc','31',{set:[1,31],pick:'소수'},'약수 1, 31 → 소수'),
+  P(11,'divpc','47',{set:[1,47],pick:'소수'},'약수 1, 47 → 소수')]},
+ {L:[P(12,'circle','다음 수 중에서 소수에 모두 ○표를 하시오.',{set:[2,7,17,23,29]},'2, 7, 17, 23, 29',{opts:[1,2,7,17,18,23,29,35]}),
+  P(13,'circle','다음 수 중에서 합성수에 모두 ○표를 하시오.',{set:[21,26]},'21, 26',{opts:[1,5,13,21,26,37,41]}),
+  P(14,'sieve','아래 방법으로 표의 수를 지우고, 1부터 50까지의 자연수 중에서 소수를 모두 구하시오. <span class="hint">(표의 수를 누르면 빗금이 그어집니다)</span>',{set:P50},P50.join(', '))],
+ R:[{sec:'소수와 합성수의 이해'},{dir:'[015~022] 설명이 옳으면 ○, 옳지 않으면 ×를 고르시오. (괄호를 누를 때마다 ○ → × → 빈칸)'},
+  P(15,'ox','1은 소수이다.',{ox:'×'},'× — 1은 소수가 아니다'),
+  P(16,'ox','소수의 약수는 항상 2개이다.',{ox:'○'},'○'),
+  P(17,'ox','가장 작은 합성수는 2이다.',{ox:'×'},'× — 가장 작은 합성수는 4'),
+  P(18,'ox','소수는 모두 홀수이다.',{ox:'×'},'× — 2는 짝수인 소수'),
+  P(19,'ox','소수가 아닌 자연수는 모두 합성수이다.',{ox:'×'},'× — 1은 소수도 합성수도 아니다'),
+  P(20,'ox','짝수 중에서 소수는 2뿐이다.',{ox:'○'},'○'),
+  P(21,'ox','약수가 4개인 수는 합성수이다.',{ox:'○'},'○'),
+  P(22,'ox','4의 배수는 모두 합성수이다.',{ox:'○'},'○')]},
+ {c:C2,L:[{sec:'거듭제곱'},{dir:'[023~025] 다음 수의 밑과 지수를 각각 구하시오.'},
+  P(23,'fields','2<sup>4</sup>',['2','4'],'밑 2, 지수 4',{labels:['밑','지수']}),
+  P(24,'fields','7<sup>6</sup>',['7','6'],'밑 7, 지수 6',{labels:['밑','지수']}),
+  P(25,'fields',`(${F(1,13)})<sup>10</sup>`,['1/13','10'],`밑 ${F(1,13)}, 지수 10`,{labels:['밑','지수']}),
+  {dir:'[026~028] 다음 □ 안에 알맞은 수를 쓰시오.'},
+  P(26,'inline',`${rep('3',4)} = 3<sup>@</sup>`,['4'],'4'),
+  P(27,'inline',`${rep('6',6)} = @<sup>6</sup>`,['6'],'6'),
+  P(28,'inline',`${rep(F(1,5),5)} = ( @ )<sup>5</sup>`,['1/5'],F(1,5))],
+ R:[{dir:'[029~035] 다음 수를 거듭제곱을 사용하여 나타내시오. <span class="hint">(아래 큰 칸에 밑, 위 작은 칸에 지수)</span>'},
+  pw(29,rep('5',4),{5:4},'5<sup>4</sup>'),
+  pw(30,rep('7',7),{7:7},'7<sup>7</sup>'),
+  pw(31,rep('10',5),{10:5},'10<sup>5</sup>'),
+  pw(32,rep('11',6),{11:6},'11<sup>6</sup>'),
+  pw(33,rep(F(1,2),3),{2:-3},`(${F(1,2)})<sup>3</sup>`),
+  pw(34,F(1,rep('3',4)),{3:-4},F(1,'3<sup>4</sup>'),{recip:1}),
+  pw(35,F(1,rep('17',5)),{17:-5},F(1,'17<sup>5</sup>'),{recip:1})]},
+ {L:[{dir:'[036~043] 다음 수를 거듭제곱을 사용하여 나타내시오. <span class="hint">(필요한 칸만 채우고, 지수가 1이면 비워 두세요)</span>'},
+  pw(36,S('3×3×5×5×5×5×5'),{3:2,5:5},'3<sup>2</sup> × 5<sup>5</sup>',{slots:3}),
+  pw(37,S('7×7×7×11×11×13×13×13'),{7:3,11:2,13:3},'7<sup>3</sup> × 11<sup>2</sup> × 13<sup>3</sup>',{slots:3}),
+  pw(38,S('5×13×13×5×13'),{5:2,13:3},'5<sup>2</sup> × 13<sup>3</sup>',{slots:3}),
+  pw(39,S('7×2×3×3×2×7×2'),{2:3,3:2,7:2},'2<sup>3</sup> × 3<sup>2</sup> × 7<sup>2</sup>',{slots:3}),
+  pw(40,rep(F(1,2),4)+X+F(1,3),{2:-4,3:-1},`(${F(1,2)})<sup>4</sup> × ${F(1,3)}`,{slots:3}),
+  pw(41,[F(1,2),F(1,3),F(1,11),F(1,2),F(1,3),F(1,3),F(1,11)].join(X),{2:-2,3:-3,11:-2},`(${F(1,2)})<sup>2</sup> × (${F(1,3)})<sup>3</sup> × (${F(1,11)})<sup>2</sup>`,{slots:3}),
+  pw(42,F(1,S('2×2×3×3×7×7×7')),{2:-2,3:-2,7:-3},F(1,'2<sup>2</sup> × 3<sup>2</sup> × 7<sup>3</sup>'),{slots:3,recip:1}),
+  pw(43,F(1,S('5×5×7×5×2×7×2')),{2:-2,5:-3,7:-2},F(1,'2<sup>2</sup> × 5<sup>3</sup> × 7<sup>2</sup>'),{slots:3,recip:1})],
+ R:[{dir:'[044~050] 다음 수를 [ &nbsp;] 안의 수의 거듭제곱으로 나타내시오.'},
+  pw(44,'16 &nbsp;[2]',{2:4},'2<sup>4</sup>'),
+  pw(45,'27 &nbsp;[3]',{3:3},'3<sup>3</sup>'),
+  pw(46,'125 &nbsp;[5]',{5:3},'5<sup>3</sup>'),
+  pw(47,'100000 &nbsp;[10]',{10:5},'10<sup>5</sup>'),
+  pw(48,`${F(1,121)} &nbsp;[${F(1,11)}]`,{11:-2},`(${F(1,11)})<sup>2</sup>`),
+  pw(49,`${F(1,64)} &nbsp;[${F(1,2)}]`,{2:-6},`(${F(1,2)})<sup>6</sup>`),
+  pw(50,`${F(1,243)} &nbsp;[${F(1,3)}]`,{3:-5},`(${F(1,3)})<sup>5</sup>`),
+  {exam:'학교 시험 문제는 이렇게'},
+  P(51,'text','2 × 5 × 5 × 2 × 3 × 5 × 3을 거듭제곱을 사용하여 나타내면 2<sup><i>a</i></sup> × 3<sup><i>b</i></sup> × 5<sup><i>c</i></sup>일 때, 자연수 <i>a</i>, <i>b</i>, <i>c</i>에 대하여 <i>a</i>+<i>b</i>+<i>c</i>의 값을 구하시오.',{num:'7'},'7 (2<sup>2</sup> × 3<sup>2</sup> × 5<sup>3</sup> → 2+2+3)')]}
+];
+const QS={};PAGES.forEach(p=>[...p.L,...p.R].forEach(q=>{if(q.n)QS[q.n]=q}));
+const TOTAL=Object.keys(QS).length;
+
+/* ---------- 저장 ---------- */
+const KEY='wb-soinsu-0102-v1';
+let st={v:{},m:{},memo:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v)st={v:s.v||{},m:s.m||{},memo:s.memo||{}}}catch(e){}
+let tmr;const save=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},250)};
+const V=n=>st.v[n]||(st.v[n]={});
+
+/* ---------- 그리기 ---------- */
+const TA=(n,k,lab='정답')=>`<div class="abox"><span class="lb">${lab}</span><textarea data-id="${n}" data-k="${k}" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>`;
+const MEMO=n=>`<button class="memo" data-memo="${n}">풀이<br> 메모</button>`;
+const IN=(n,k,cls)=>`<input class="${cls}" data-id="${n}" data-k="${k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+const num=n=>String(n).padStart(3,'0');
+
+function body(q){
+  const n=q.n;
+  switch(q.t){
+  case 'text':return `<div class="arow">${TA(n,'t')}${MEMO(n)}</div>`;
+  case 'divpc':return `<div class="arow">${TA(n,'t','약수')}${MEMO(n)}</div>
+    <div class="pc">→ <span class="chs">${['소수','합성수'].map(c=>`<span class="c" data-id="${n}" data-k="p" data-c="${c}" data-single="1">${c}</span>`).join(',')}</span></div>`;
+  case 'circle':return `<div class="cbox"><span class="chs">${q.opts.map(c=>`<span class="c" data-id="${n}" data-k="c" data-c="${c}">${c}</span>`).join(',')}</span></div>`;
+  case 'sieve':return METHOD+`<table class="sv">${[0,1,2,3,4].map(r=>'<tr>'+[...Array(10)].map((_,c)=>{const v=r*10+c+1;return `<td data-id="${n}" data-cell="${v}">${v}</td>`}).join('')+'</tr>').join('')}</table>
+    <div class="arow">${TA(n,'t','소수')}${MEMO(n)}</div>`;
+  case 'ox':return '';
+  case 'fields':return `<div class="arow"><div class="mini">${q.labels.map((l,i)=>TA(n,i,l)).join('')}</div>${MEMO(n)}</div>`;
+  case 'inline':return `<div class="arow" style="justify-content:flex-end">${MEMO(n)}</div>`;
+  case 'power':{
+    const sl=[...Array(q.slots)].map((_,i)=>`<span class="sl">${IN(n,'b'+i,'pb')}${IN(n,'e'+i,'pe')}</span>`).join('<span class="tm">×</span>');
+    const inner=q.recip?`<div class="rc"><span class="one">1</span><div class="slots">${sl}</div></div>`:`<div class="slots">${sl}</div>`;
+    return `<div class="arow"><div class="abox"><span class="lb">정답</span>${inner}</div>${MEMO(n)}</div>`;}
+  }
+}
+function prompt(q){
+  if(q.t==='divpc')return `${q.p} → 약수를 모두 쓰시오.`;
+  if(q.t==='inline'){let i=0;return q.p.replace(/@/g,()=>IN(q.n,i++,'ib'))}
+  return q.p;
+}
+function qHTML(q){
+  const ox=q.t==='ox'?`<button class="ox" data-ox="${q.n}">(<i></i>)</button>`:'';
+  return `<div class="q" id="q${q.n}" data-q="${q.n}">
+    <div class="qh"><span class="chk" data-pick="${q.n}"></span><span class="n" data-pick="${q.n}">${num(q.n)}</span><span style="flex:1">${prompt(q)}${ox}</span></div>
+    ${body(q)}
+    <div class="after"><button class="sm" data-show="${q.n}">정답 보기</button><button class="sm" data-redo="${q.n}">지우고 다시 풀기</button></div>
+    <div class="ansv">정답: ${q.show}</div></div>`;
+}
+const item=x=>x.sec?`<div><span class="sec">${x.sec}</span></div>`:x.dir?`<div class="dir">${x.dir}</div>`:x.exam?`<span class="exam">${x.exam}</span>`:qHTML(x);
+const book=document.getElementById('book');
+if(!book.querySelector('.page'))book.innerHTML=PAGES.map((p,i)=>`<section class="page">${p.c||''}<div class="cols"><div class="col">${p.L.map(item).join('')}</div><div class="col">${p.R.map(item).join('')}</div></div><div class="pno">${i+1} / ${PAGES.length}</div></section>`).join('');
+
+/* ---------- 상태 → 화면 ---------- */
+function paint(n){
+  const v=st.v[n]||{},el=document.getElementById('q'+n);
+  el.querySelectorAll('[data-k]').forEach(i=>{if(i.matches('textarea,input')){const x=v[i.dataset.k]??'';if(i.value!==x)i.value=x;}});
+  el.querySelectorAll('.c').forEach(c=>{const k=c.dataset.k,x=v[k];c.classList.toggle('on',c.dataset.single?x===c.dataset.c:Array.isArray(x)&&x.includes(c.dataset.c))});
+  el.querySelectorAll('td[data-cell]').forEach(td=>td.classList.toggle('x',(v.x||[]).includes(+td.dataset.cell)));
+  const o=el.querySelector('.ox i');if(o)o.textContent=v.o||'';
+  const m=st.m[n];el.classList.toggle('ok',m===true);el.classList.toggle('ng',m===false);
+  if(m===undefined)el.classList.remove('show');
+  const mb=el.querySelector('.memo');if(mb)mb.classList.toggle('has',!!(st.memo[n]&&st.memo[n].length));
+}
+const filled=n=>Object.values(st.v[n]||{}).some(x=>Array.isArray(x)?x.length:String(x).trim()!=='');
+function prog(){document.getElementById('prog').textContent=`푼 문제 ${Object.keys(QS).filter(filled).length} / ${TOTAL}`}
+function changed(n){if(n in st.m){delete st.m[n]}paint(n);prog();save()}
+Object.keys(QS).forEach(paint);prog();
+
+/* ---------- 입력 ---------- */
+book.addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;V(t.dataset.id)[t.dataset.k]=t.value;
+  if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+  const n=t.dataset.id;if(n in st.m){delete st.m[n];paint(n)}prog();save()});
+book.addEventListener('click',e=>{
+  const t=e.target.closest('[data-pick],.c,td[data-cell],[data-ox],[data-memo],[data-show],[data-redo]');if(!t)return;
+  if(t.dataset.pick){if(document.body.classList.contains('sel')){togglePick(+t.dataset.pick)}return}
+  if(t.classList.contains('c')){const v=V(t.dataset.id),k=t.dataset.k,c=t.dataset.c;
+    if(t.dataset.single)v[k]=v[k]===c?'':c;else{const a=v[k]||(v[k]=[]);const i=a.indexOf(c);i<0?a.push(c):a.splice(i,1)}
+    return changed(t.dataset.id)}
+  if(t.dataset.cell){const v=V(t.dataset.id),a=v.x||(v.x=[]),c=+t.dataset.cell,i=a.indexOf(c);i<0?a.push(c):a.splice(i,1);return save(),paint(t.dataset.id)}
+  if(t.dataset.ox){const v=V(t.dataset.ox),seq=['','○','×'];v.o=seq[(seq.indexOf(v.o||'')+1)%3];return changed(t.dataset.ox)}
+  if(t.dataset.memo)return openMemo(+t.dataset.memo);
+  if(t.dataset.show)return document.getElementById('q'+t.dataset.show).classList.toggle('show');
+  if(t.dataset.redo){const n=t.dataset.redo;delete st.v[n];delete st.m[n];return changed(n)}
+});
+
+/* ---------- 채점 ---------- */
+function rat(s){s=String(s||'').replace(/[\s()（）]/g,'').replace(/[／÷]/g,'/');const m=s.match(/^(\d+)(?:\/(\d+))?$/);if(!m)return null;
+  let a=+m[1],b=m[2]?+m[2]:1;if(!b)return null;const g=(x,y)=>y?g(y,x%y):x,d=g(a,b);return [a/d,b/d]}
+const req=(a,b)=>{const x=rat(a),y=rat(b);return !!x&&!!y&&x[0]===y[0]&&x[1]===y[1]};
+const nums=s=>[...new Set((String(s||'').match(/\d+/g)||[]).map(Number))].sort((a,b)=>a-b);
+const seq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const sset=a=>[...new Set(a.map(Number))].sort((x,y)=>x-y);
+function canon(q,v){const m={};
+  for(let i=0;i<q.slots;i++){const b=(v['b'+i]||'').trim(),e=(v['e'+i]||'').replace(/\s/g,'');
+    if(!b){if(e)return null;continue}
+    const r=rat(b);if(!r)return null;let x;if(e===''){x=1}else if(/^\d+$/.test(e)&&+e>0){x=+e}else return null;
+    let k;if(r[1]===1)k=String(r[0]);else if(r[0]===1){k=String(r[1]);x=-x}else k=r.join('/');
+    if(q.recip)x=-x;if(k in m)return null;m[k]=x}
+  return m}
+function grade(q){const v=st.v[q.n]||{},a=q.a;
+  switch(q.t){
+  case 'text':case 'sieve':return a.set?seq(nums(v.t),sset(a.set)):req(v.t,a.num);
+  case 'divpc':return seq(nums(v.t),sset(a.set))&&v.p===a.pick;
+  case 'circle':return seq(sset(v.c||[]),sset(a.set));
+  case 'ox':return v.o===a.ox;
+  case 'fields':case 'inline':return a.every((x,i)=>req(v[i],x));
+  case 'power':{const m=canon(q,v);if(!m)return false;const ks=Object.keys(m),ka=Object.keys(a);return ks.length===ka.length&&ka.every(k=>m[k]===a[k])}}
+}
+const pick=new Set();
+function selUI(){document.getElementById('selCnt').textContent=`${pick.size}문제 선택`;
+  document.querySelectorAll('.q').forEach(el=>el.classList.toggle('picked',pick.has(+el.dataset.q)))}
+function togglePick(n){pick.has(n)?pick.delete(n):pick.add(n);selUI()}
+const allQ=()=>Object.keys(QS).map(Number);
+document.getElementById('bGrade').onclick=()=>{document.body.classList.remove('wrong');document.getElementById('bWrong').classList.remove('on');
+  pick.clear();allQ().filter(n=>filled(n)&&!(n in st.m)).forEach(n=>pick.add(n));document.body.classList.add('sel');selUI()};
+document.getElementById('bSelDone').onclick=()=>{allQ().filter(filled).forEach(n=>pick.add(n));selUI()};
+document.getElementById('bSelNone').onclick=()=>{pick.clear();selUI()};
+document.getElementById('bSelCancel').onclick=()=>{document.body.classList.remove('sel');pick.clear();selUI()};
+document.getElementById('bSelGo').onclick=()=>{if(!pick.size)return;
+  const ns=[...pick].sort((a,b)=>a-b);let ok=0;const wr=[];
+  ns.forEach(n=>{const r=grade(QS[n]);st.m[n]=r;r?ok++:wr.push(n);paint(n)});save();
+  document.body.classList.remove('sel');pick.clear();selUI();
+  document.getElementById('resBig').textContent=`${Math.round(ok/ns.length*100)}점`;
+  document.getElementById('resTxt').textContent=`${ns.length}문제 중 ${ok}문제 맞았어요.`+(wr.length?' 틀린 문제를 누르면 그 문제로 이동합니다.':' 모두 정답!');
+  document.getElementById('resWl').innerHTML=wr.map(n=>`<button data-go="${n}">${num(n)}</button>`).join('');
+  open('resOv')};
+document.getElementById('resWl').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;close('resOv');document.getElementById('q'+b.dataset.go).scrollIntoView({block:'center',behavior:'smooth'})};
+document.getElementById('bWrong').onclick=e=>{const on=document.body.classList.toggle('wrong');e.currentTarget.classList.toggle('on',on);e.currentTarget.textContent=on?'전체 보기':'틀린 문제만'};
+
+/* ---------- 대화상자 ---------- */
+function open(id){document.getElementById(id).classList.add('open')}
+function close(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('open'));
+const bakTa=document.getElementById('bakTa'),bakMsg=document.getElementById('bakMsg'),bReset=document.getElementById('bReset');
+document.getElementById('bMore').onclick=()=>{bakTa.value=JSON.stringify(st);bakMsg.textContent='';bReset.textContent='전체 초기화';bReset.dataset.arm='';open('bakOv')};
+document.getElementById('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(bakTa.value);bakMsg.textContent='복사했습니다.'}catch(e){bakTa.select();bakMsg.textContent='자동 복사가 안 되어 내용을 선택해 두었어요. 길게 눌러 복사하세요.'}};
+document.getElementById('bImport').onclick=()=>{try{const s=JSON.parse(bakTa.value);if(!s||typeof s.v!=='object')throw 0;st={v:s.v||{},m:s.m||{},memo:s.memo||{}};save();Object.keys(QS).forEach(paint);prog();bakMsg.textContent='불러왔습니다.'}catch(e){bakMsg.textContent='내용을 읽을 수 없어요. 백업한 글 전체를 붙여넣었는지 확인해 주세요.'}};
+bReset.onclick=()=>{if(!bReset.dataset.arm){bReset.dataset.arm='1';bReset.textContent='정말 모두 지울까요? 한 번 더 누르기';bReset.classList.add('red');return}
+  st={v:{},m:{},memo:{}};save();Object.keys(QS).forEach(paint);prog();bReset.dataset.arm='';bReset.classList.remove('red');bReset.textContent='전체 초기화';bakTa.value=JSON.stringify(st);bakMsg.textContent='초기화했습니다.'};
+
+/* ---------- 풀이 메모 ---------- */
+const cw=document.getElementById('cw'),cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let mid=0,strokes=[],hist=[],cur=null,pen='#1b1b1b',erase=false,finger=false,W=1;
+function fit(){const r=cw.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);redraw()}
+function seg(s,a,b){cx.strokeStyle=s.c;cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=s.w*(0.45+(b[2]||.5))*1.1;cx.beginPath();cx.moveTo(a[0]*W,a[1]*W);cx.lineTo(b[0]*W,b[1]*W);cx.stroke()}
+function drawS(s){if(s.p.length===1){seg(s,s.p[0],s.p[0]);return}for(let i=1;i<s.p.length;i++)seg(s,s.p[i-1],s.p[i])}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(drawS)}
+function pt(e){const r=cv.getBoundingClientRect();return [+((e.clientX-r.left)/W).toFixed(4),+((e.clientY-r.top)/W).toFixed(4),+(e.pointerType==='pen'?(e.pressure||.5):.5).toFixed(2)]}
+function eraseAt(p){const R=16/W,n=strokes.length;strokes=strokes.filter(s=>!s.p.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R));if(strokes.length!==n)redraw()}
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!finger)return;e.preventDefault();cv.setPointerCapture(e.pointerId);hist.push(strokes.slice());if(hist.length>60)hist.shift();
+  const p=pt(e);if(erase){cur={er:1};eraseAt(p);return}cur={c:pen,w:2.4,p:[p]};strokes.push(cur);drawS(cur)});
+cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of (evs.length?evs:[e])){const p=pt(ev);if(cur.er){eraseAt(p)}else{const l=cur.p[cur.p.length-1];cur.p.push(p);seg(cur,l,p)}}});
+const end=()=>{cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+function openMemo(n){mid=n;strokes=(st.memo[n]||[]).slice();hist=[];
+  document.getElementById('memoT').textContent=`${num(n)} 풀이 메모`;
+  document.getElementById('memoQ').innerHTML=QS[n].t==='inline'?QS[n].p.replace(/@/g,'□'):prompt(QS[n]);
+  open('memoOv');requestAnimationFrame(fit)}
+document.getElementById('mClose').onclick=()=>{if(strokes.length)st.memo[mid]=strokes;else delete st.memo[mid];save();paint(mid);close('memoOv')};
+document.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{pen=b.dataset.pen;erase=false;document.getElementById('mEr').classList.remove('on');document.querySelectorAll('[data-pen]').forEach(x=>x.classList.toggle('on',x===b))});
+document.getElementById('mEr').onclick=e=>{erase=!erase;e.currentTarget.classList.toggle('on',erase)};
+document.getElementById('mUndo').onclick=()=>{if(hist.length){strokes=hist.pop();redraw()}};
+document.getElementById('mClr').onclick=()=>{if(strokes.length){hist.push(strokes.slice());strokes=[];redraw()}};
+document.getElementById('mFin').onclick=e=>{finger=!finger;e.currentTarget.classList.toggle('on',finger);e.currentTarget.textContent=finger?'손가락 쓰기 켬':'손가락 쓰기 끔'};
+const ro=new ResizeObserver(()=>{if(document.getElementById('memoOv').classList.contains('open'))fit()});ro.observe(cw);
+
+document.querySelectorAll('textarea[data-k]').forEach(t=>{if(t.value){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
+}
+</script>
+</body>
+</html>
